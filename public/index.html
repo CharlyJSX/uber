@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Solicita un viaje y consulta una ruta estimada en el mapa."
+    />
+    <title>Ruta Urbana — Viaja a tu manera</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+      defer
+    ></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Ruta Urbana, inicio">
+        <span class="brand-mark" aria-hidden="true">r.</span>
+        <span>ruta<span class="brand-light">urbana</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Tu ciudad, a un viaje</div>
+    </header>
+
+    <main class="layout">
+      <section class="booking-panel" aria-labelledby="page-title">
+        <p class="eyebrow">MUÉVETE CON LIBERTAD</p>
+        <h1 id="page-title">¿A dónde vamos?</h1>
+        <p class="intro">Elige tus puntos y encuentra tu próxima ruta.</p>
+
+        <div class="mode-switch" aria-label="Modo de selección del mapa">
+          <button class="mode-button is-active" type="button" data-mode="origin">
+            <span class="mode-dot origin-dot"></span> Recogida
+          </button>
+          <button class="mode-button" type="button" data-mode="destination">
+            <span class="mode-dot destination-dot"></span> Destino
+          </button>
+        </div>
+
+        <div class="location-fields">
+          <div class="location-field">
+            <span class="field-marker origin-marker" aria-hidden="true"></span>
+            <span class="field-content">
+              <span class="field-label">Punto de recogida</span>
+              <span class="field-row">
+                <input id="origin-input" aria-label="Punto de recogida" autocomplete="off" placeholder="¿Dónde te recogemos?" />
+                <button class="search-button" type="button" data-search="origin" aria-label="Buscar punto de recogida">
+                  <span aria-hidden="true">↵</span>
+                </button>
+              </span>
+            </span>
+          </div>
+          <div class="route-connector" aria-hidden="true"></div>
+          <div class="location-field">
+            <span class="field-marker destination-marker" aria-hidden="true"></span>
+            <span class="field-content">
+              <span class="field-label">Destino</span>
+              <span class="field-row">
+                <input id="destination-input" aria-label="Destino" autocomplete="off" placeholder="¿A dónde quieres ir?" />
+                <button class="search-button" type="button" data-search="destination" aria-label="Buscar destino">
+                  <span aria-hidden="true">↵</span>
+                </button>
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <div class="map-hint">
+          <span class="hint-icon" aria-hidden="true">⌖</span>
+          También puedes hacer clic en el mapa para elegir el punto activo.
+          <button id="locate-button" class="locate-button" type="button">Usar mi ubicación</button>
+        </div>
+
+        <div id="search-results" class="search-results" aria-live="polite"></div>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+        <section id="ride-card" class="ride-card" aria-labelledby="ride-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TU VIAJE</p>
+              <h2 id="ride-title">Ruta estimada</h2>
+            </div>
+            <span class="ride-icon" aria-hidden="true">↗</span>
+          </div>
+          <div class="estimate-row">
+            <div>
+              <span class="estimate-label">Distancia</span>
+              <strong id="distance-value">—</strong>
+            </div>
+            <div>
+              <span class="estimate-label">Tiempo aprox.</span>
+              <strong id="duration-value">—</strong>
+            </div>
+          </div>
+          <p class="estimate-disclaimer">Estimación de ruta en auto. El tiempo real puede variar.</p>
+          <button id="request-button" class="request-button" type="button">Solicitar viaje</button>
+        </section>
+
+        <p class="demo-note">Demo informativa: no procesa pagos ni envía un vehículo.</p>
+      </section>
+
+      <section class="map-panel" aria-label="Mapa para seleccionar tu ruta">
+        <div id="map" role="application" aria-label="Mapa interactivo"></div>
+        <div class="map-caption"><span class="caption-dot"></span> Mapa colaborativo de OpenStreetMap</div>
+      </section>
+    </main>
+  </body>
+</html>
