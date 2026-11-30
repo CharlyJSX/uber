@@ -4,6 +4,10 @@ Demo de una aplicación de solicitud de viajes hecha con Node.js, Express, HTML,
 CSS y JavaScript. Permite buscar direcciones, elegir puntos directamente en el
 mapa, obtener una ruta estimada en auto y consultar distancia y duración.
 
+<img width="1366" height="673" alt="Captura de pantalla de 2026-11-30 10-11-12" src="https://github.com/user-attachments/assets/e249ce7f-0465-49c3-a4b3-22fb78260f79" />
+
+
+
 ## Requisitos
 
 - Node.js 18 o posterior.
